@@ -16,6 +16,8 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 - `js/main.js`: homepage scripts; `js/site.js`: gallery and service page scripts
 - `images/services/<service-name>/1.webp, 2.webp, ...`: photos for each service
 - `sitemap.xml`: generated, see below
+- `_notes/`: guides and notes about the site and Google Business Profile. Folders starting
+  with `_` are not published on the website.
 
 ## Adding service photos
 
