@@ -154,6 +154,8 @@ def fill_service_pages(names_by_slug):
             slug = m.group(1)
             photos = find_photos(slug)
             images.extend(photos)
+            if not photos:  # no photos yet: leave the markers empty
+                return f"<!-- PHOTOS:{slug}:START -->\n      <!-- PHOTOS:{slug}:END -->"
             label = names_by_slug.get(slug, slug.replace("-", " ").title())
             body = "\n".join(photo_grid(label, photos, 6))
             return f"<!-- PHOTOS:{slug}:START -->\n{body}\n      <!-- PHOTOS:{slug}:END -->"

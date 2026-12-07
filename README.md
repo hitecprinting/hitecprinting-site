@@ -8,7 +8,8 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 
 - `index.html`: homepage
 - `gallery.html`: printing samples gallery (photo section is generated, see below)
-- `wedding-cards.html`, `visiting-cards.html`, `stickers-labels.html`, `flex-banners.html`: service pages
+- `wedding-cards.html`, `visiting-cards.html`, `stickers-labels.html`, `flex-banners.html`,
+  `menu-cards.html`: service pages
   (photo sections are generated; one page can show several services' photos)
 - `404.html`: page-not-found page
 - `css/style.css`: styles shared by all pages
