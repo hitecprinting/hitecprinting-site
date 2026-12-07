@@ -1,4 +1,4 @@
-// Gallery page: navbar, footer year and a full-size image viewer.
+// Shared by the gallery and service pages: navbar, jump links, footer year and a full-size image viewer.
 // The photos themselves are plain HTML in gallery.html (built by tools/build-gallery.py),
 // so they work and get indexed even without this script.
 (function () {

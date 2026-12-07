@@ -1,7 +1,8 @@
 """
-Rebuild the photo gallery and the sitemap.
+Rebuild the photo sections of the gallery and service pages, and the sitemap.
 
-Run this after adding, removing or renaming photos in images/services/:
+Run this after adding, removing or renaming photos in images/services/,
+or after adding a new service page:
 
     python tools/build-gallery.py
 
@@ -10,12 +11,16 @@ What it does
   2. Finds each service's photos: images/services/<service-name>/1.webp, 2.webp ...
   3. Writes them into gallery.html, between the GALLERY:START and GALLERY:END markers,
      as real <img> tags with descriptive alt text, so Google can index them.
-  4. Rewrites sitemap.xml with the homepage, the gallery page and every image.
+     A service that has its own page (e.g. wedding-cards.html) gets a link to it.
+  4. Fills the photos on each service page, between markers like
+     <!-- PHOTOS:wedding-cards:START --> and <!-- PHOTOS:wedding-cards:END -->.
+  5. Rewrites sitemap.xml: the homepage, the gallery, every service page and their images.
 
-Nothing outside the markers in gallery.html is changed.
+Nothing outside the markers is changed.
 """
 
 import datetime
+import glob
 import html
 import os
 import re
@@ -32,6 +37,8 @@ CATEGORIES = [
     ("signage", "Signage & Display"),
     ("stationery", "Stationery & Packaging"),
 ]
+
+PHOTOS_MARKER = re.compile(r"<!-- PHOTOS:([a-z0-9-]+):START -->.*?<!-- PHOTOS:\1:END -->", re.S)
 
 try:
     from PIL import Image  # optional: only used to add width/height to <img> tags
@@ -87,6 +94,22 @@ def size_attrs(src):
         return f' width="{im.width}" height="{im.height}"'
 
 
+def service_page(slug):
+    """The service's own page (e.g. wedding-cards.html), if one exists."""
+    return f"{slug}.html" if os.path.isfile(path(f"{slug}.html")) else None
+
+
+def photo_grid(name, photos, indent):
+    pad = " " * indent
+    out = [f'{pad}<div class="gal-grid">']
+    for i, src in enumerate(photos, 1):
+        alt = html.escape(f"{name} printing sample {i} by HI-TEC Printing Solutions, Vijayawada")
+        out.append(f'{pad}  <a class="gal-item" href="{src}"><img src="{src}" alt="{alt}"'
+                   f'{size_attrs(src)} loading="lazy" decoding="async"></a>')
+    out.append(f'{pad}</div>')
+    return out
+
+
 def build_gallery_html(groups):
     out = []
     for cat_id, cat_label, services in groups:
@@ -94,43 +117,63 @@ def build_gallery_html(groups):
         out.append(f'        <h2 class="gal-cat-title" id="{cat_id}-title">{html.escape(cat_label)}</h2>')
         for icon, name, slug, photos in services:
             n = len(photos)
+            page = service_page(slug)
+            more = (f' <a class="gal-more" href="{page}">Options &amp; ordering'
+                    f'<i class="fas fa-arrow-right" aria-hidden="true"></i></a>') if page else ""
             out.append(f'        <div class="gal-svc" id="{slug}">')
             out.append(f'          <h3 class="gal-svc-title"><span aria-hidden="true">{icon}</span> '
-                       f'{html.escape(name)} <span class="gal-count">{n} photo{"s" if n != 1 else ""}</span></h3>')
-            out.append('          <div class="gal-grid">')
-            for i, src in enumerate(photos, 1):
-                alt = html.escape(f"{name} printing sample {i} by HI-TEC Printing Solutions, Vijayawada")
-                out.append(f'            <a class="gal-item" href="{src}"><img src="{src}" alt="{alt}"'
-                           f'{size_attrs(src)} loading="lazy" decoding="async"></a>')
-            out.append('          </div>')
+                       f'{html.escape(name)} <span class="gal-count">{n} photo{"s" if n != 1 else ""}</span>'
+                       f'{more}</h3>')
+            out += photo_grid(name, photos, 10)
             out.append('        </div>')
         out.append('      </section>')
     return "\n".join(out)
 
 
-def build_sitemap(home_images, gallery_images):
+def fill_service_pages(names_by_slug):
+    """Fill the PHOTOS markers on every page. Returns [(page, canonical_url, images)]."""
+    pages = []
+    for file in sorted(glob.glob(path("*.html"))):
+        name = os.path.basename(file)
+        text = read(name)
+        if "<!-- PHOTOS:" not in text:
+            continue
+        images = []
+
+        def fill(m):
+            slug = m.group(1)
+            photos = find_photos(slug)
+            images.extend(photos)
+            label = names_by_slug.get(slug, slug.replace("-", " ").title())
+            body = "\n".join(photo_grid(label, photos, 6))
+            return f"<!-- PHOTOS:{slug}:START -->\n{body}\n      <!-- PHOTOS:{slug}:END -->"
+
+        text = PHOTOS_MARKER.sub(fill, text)
+        write(name, text)
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+        pages.append((name, canonical.group(1) if canonical else f"{SITE}/{name}", images))
+    return pages
+
+
+def build_sitemap(entries):
     today = datetime.date.today().isoformat()
-
-    def url(loc, images):
-        lines = ["  <url>", f"    <loc>{loc}</loc>", f"    <lastmod>{today}</lastmod>"]
-        for src in images:
-            lines.append(f"    <image:image><image:loc>{SITE}/{quote(src)}</image:loc></image:image>")
-        lines.append("  </url>")
-        return "\n".join(lines)
-
-    return "\n".join([
+    out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
         '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-        url(f"{SITE}/", home_images),
-        url(f"{SITE}/gallery.html", gallery_images),
-        "</urlset>",
-        "",
-    ])
+    ]
+    for loc, images in entries:
+        out += ["  <url>", f"    <loc>{loc}</loc>", f"    <lastmod>{today}</lastmod>"]
+        for src in images:
+            out.append(f"    <image:image><image:loc>{SITE}/{quote(src)}</image:loc></image:image>")
+        out.append("  </url>")
+    out += ["</urlset>", ""]
+    return "\n".join(out)
 
 
 def main():
     services = read_services()
+    names_by_slug = {slug: name for _, _, name, slug in services}
     groups, gallery_images, skipped = [], [], []
     for cat_id, cat_label in CATEGORIES:
         entries = []
@@ -157,15 +200,21 @@ def main():
     page = re.sub(r'<span id="galTotal">\d*</span>', f'<span id="galTotal">{total}</span>', page)
     write("gallery.html", page)
 
+    service_pages = fill_service_pages(names_by_slug)
+
     # Homepage images: the portfolio carousel photos written directly in index.html
     home_images = re.findall(r'<div class="portfolio-card"><img src="([^"]+)"', read("index.html"))
-    write("sitemap.xml", build_sitemap(home_images, gallery_images))
+    entries = [(f"{SITE}/", home_images), (f"{SITE}/gallery.html", gallery_images)]
+    entries += [(loc, images) for _, loc, images in service_pages]
+    write("sitemap.xml", build_sitemap(entries))
 
     n_services = sum(len(g[2]) for g in groups)
     print(f"Gallery: {total} photos across {n_services} services.")
+    for name, _, images in service_pages:
+        print(f"Service page {name}: {len(images)} photos.")
     if skipped:
         print("No photos yet (not shown in gallery): " + ", ".join(skipped))
-    print("Updated gallery.html and sitemap.xml.")
+    print("Updated gallery.html, service pages and sitemap.xml.")
 
 
 if __name__ == "__main__":

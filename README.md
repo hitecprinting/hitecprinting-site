@@ -8,9 +8,10 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 
 - `index.html`: homepage
 - `gallery.html`: printing samples gallery (photo section is generated, see below)
+- `wedding-cards.html`, `visiting-cards.html`: service pages (photo sections are generated)
 - `404.html`: page-not-found page
 - `css/style.css`: styles shared by all pages
-- `js/main.js`: homepage scripts; `js/gallery.js`: gallery page scripts
+- `js/main.js`: homepage scripts; `js/site.js`: gallery and service page scripts
 - `images/services/<service-name>/1.webp, 2.webp, ...`: photos for each service
 - `sitemap.xml`: generated, see below
 
@@ -28,4 +29,11 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 3. Preview with VS Code Live Server, then commit and push.
 
 The homepage pop-up galleries pick up new photos automatically (up to 10 per service);
-the gallery page and sitemap only change when you run the script.
+the gallery page, service pages and sitemap only change when you run the script.
+
+## Adding a service page
+
+Name the page after the service's photo folder (e.g. `stickers.html` for
+`images/services/stickers/`), copying `visiting-cards.html` as a starting point.
+Put `<!-- PHOTOS:stickers:START -->` and `<!-- PHOTOS:stickers:END -->` where the photos go,
+then run the script: it fills the photos, links the gallery to the page and adds it to the sitemap.

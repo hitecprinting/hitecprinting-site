@@ -2318,6 +2318,18 @@ button:focus-visible {
   margin-top: 2.5rem;
 }
 
+.svc-popular {
+  margin-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.92rem;
+}
+
+.svc-popular a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ── GALLERY PAGE ── */
 .gal-hero {
   max-width: 1360px;
@@ -2492,5 +2504,255 @@ button:focus-visible {
   .gal-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+}
+
+/* Link from a gallery section to its service page */
+.gal-more {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gal-more:hover {
+  text-decoration: underline;
+}
+
+/* ── SERVICE PAGES ── */
+.sp-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.sp-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 120px;
+  padding-bottom: 3.5rem;
+}
+
+.sp-hero-img {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  aspect-ratio: 3 / 4;
+  max-width: 420px;
+  justify-self: end;
+  width: 100%;
+}
+
+.sp-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sp-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.sp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.sp-facts i {
+  color: var(--accent);
+  margin-right: 0.3rem;
+}
+
+.sp-section {
+  padding: 3.5rem 5vw;
+  border-top: 1px solid var(--border);
+}
+
+.sp-section h2 {
+  font-family: var(--ff-serif);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.sp-intro {
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.sp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.sp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+
+.sp-card h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sp-card h3 i {
+  color: var(--accent);
+}
+
+.sp-card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.sp-steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.sp-steps li {
+  counter-increment: step;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.sp-steps li::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.sp-steps strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.sp-check {
+  list-style: none;
+  columns: 2 260px;
+  column-gap: 2rem;
+}
+
+.sp-check li {
+  break-inside: avoid;
+  padding: 0.45rem 0 0.45rem 1.8rem;
+  position: relative;
+  line-height: 1.55;
+}
+
+.sp-check li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.sp-photos .gal-grid + .gal-grid {
+  margin-top: 14px;
+}
+
+.sp-reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.sp-faq details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.sp-faq summary {
+  cursor: pointer;
+  padding: 1.1rem 1.3rem;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-faq summary::after {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.sp-faq details[open] summary::after {
+  content: '−';
+}
+
+.sp-faq details p {
+  padding: 0 1.3rem 1.2rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.sp-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .sp-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 100px;
+  }
+
+  .sp-hero-img {
+    justify-self: start;
+    max-width: 340px;
   }
 }
