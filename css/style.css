@@ -1392,6 +1392,31 @@ h2.display-gold em {
   font-size: 0.9rem;
 }
 
+.tcard-src {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.test-more {
+  max-width: 1360px;
+  margin: 2.5rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+}
+
+.test-score {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.test-score strong {
+  color: var(--ink);
+}
+
 .testimonials-carousel .owl-dots {
   text-align: center;
   margin-top: 28px;
