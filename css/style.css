@@ -2429,15 +2429,16 @@ button:focus-visible {
   padding: 0.15rem 0.6rem;
 }
 
+/* Staggered columns: every photo is shown whole, at its own shape (no cropping or squashing) */
 .gal-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+  columns: 5 200px;
+  column-gap: 14px;
 }
 
 .gal-item {
   display: block;
-  aspect-ratio: 1 / 1;
+  break-inside: avoid;
+  margin-bottom: 14px;
   overflow: hidden;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -2446,15 +2447,14 @@ button:focus-visible {
 
 .gal-item img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
   transition: transform 0.4s var(--ease-out);
 }
 
 .gal-item:hover img,
 .gal-item:focus-visible img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .gal-cta {
@@ -2488,7 +2488,11 @@ button:focus-visible {
   }
 
   .gal-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .gal-item {
+    margin-bottom: 10px;
   }
 }
