@@ -1,16 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://hitecprinting.in/</loc>
-  <lastmod>2025-09-06T02:31:02+00:00</lastmod>
-</url>
-
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hitecprinting.in/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/wedding%20card.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/brochure.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/foam%20board.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/menu%20card.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/visiting%20card.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/id%20card.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/sticker.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/calendar.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/books.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/banner.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hitecprinting.in/gallery.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/5.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/6.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/7.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/id-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/invitation-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/invitation-cards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/birthday-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/tent-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/tent-cards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/postcards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/tambola-tickets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/tambola-tickets/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/brochures/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/flyers/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/pamphlets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/books/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/booklets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/magazines/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/catalogs/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/posters/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/leaflets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/calendars/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/diaries/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/color-xerox/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/color-prints/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/color-designing/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/color-designing/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/banners/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/banners/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/banners/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/flex-vinyl/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/selfie-frames/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/display-boards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/display-boards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/display-boards/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/display-boards/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/display-boards/5.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/photo-frames/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/photo-frames/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/photo-frames/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/photo-frames/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/standee/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/danglers/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/stickers/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/stickers/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/stickers/3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/stickers/4.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/stickers/5.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/labels/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/labels/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/packaging-pouches/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/letterheads/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/letterpads/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/bill-books/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/receipt-books/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/envelopes/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/notepads/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/pocket-folders/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/lanyards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/cartons/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/cartons/2.webp</image:loc></image:image>
+  </url>
 </urlset>
