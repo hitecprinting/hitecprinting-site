@@ -94,9 +94,19 @@ def size_attrs(src):
         return f' width="{im.width}" height="{im.height}"'
 
 
-def service_page(slug):
-    """The service's own page (e.g. wedding-cards.html), if one exists."""
-    return f"{slug}.html" if os.path.isfile(path(f"{slug}.html")) else None
+def find_service_pages():
+    """Map each service to the page that shows its photos, from the PHOTOS markers.
+
+    A page can cover several services (stickers-labels.html shows both stickers and
+    labels). If two pages show the same service, the one named after it wins.
+    """
+    pages = {}
+    for file in sorted(glob.glob(path("*.html"))):
+        name = os.path.basename(file)
+        for slug in re.findall(r"<!-- PHOTOS:([a-z0-9-]+):START -->", read(name)):
+            if slug not in pages or name == f"{slug}.html":
+                pages[slug] = name
+    return pages
 
 
 def photo_grid(name, photos, indent):
@@ -110,14 +120,14 @@ def photo_grid(name, photos, indent):
     return out
 
 
-def build_gallery_html(groups):
+def build_gallery_html(groups, page_for):
     out = []
     for cat_id, cat_label, services in groups:
         out.append(f'      <section class="gal-cat" id="{cat_id}" aria-labelledby="{cat_id}-title">')
         out.append(f'        <h2 class="gal-cat-title" id="{cat_id}-title">{html.escape(cat_label)}</h2>')
         for icon, name, slug, photos in services:
             n = len(photos)
-            page = service_page(slug)
+            page = page_for.get(slug)
             more = (f' <a class="gal-more" href="{page}">Options &amp; ordering'
                     f'<i class="fas fa-arrow-right" aria-hidden="true"></i></a>') if page else ""
             out.append(f'        <div class="gal-svc" id="{slug}">')
@@ -195,7 +205,7 @@ def main():
         sys.exit("gallery.html is missing the GALLERY:START / GALLERY:END markers")
     before, rest = page.split(start, 1)
     _, after = rest.split(end, 1)
-    page = before + start + "\n" + build_gallery_html(groups) + "\n      " + end + after
+    page = before + start + "\n" + build_gallery_html(groups, find_service_pages()) + "\n      " + end + after
     total = len(gallery_images)
     page = re.sub(r'<span id="galTotal">\d*</span>', f'<span id="galTotal">{total}</span>', page)
     write("gallery.html", page)
