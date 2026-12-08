@@ -25,6 +25,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalName = document.getElementById('svcModalName');
     const modalBody = document.getElementById('svcModalBody');
     const modalClose = document.getElementById('svcModalClose');
+    const modalFoot = document.getElementById('svcModalFoot');
+    const modalPage = document.getElementById('svcModalPage');
     const lightbox = document.getElementById('svcLightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCounter = document.getElementById('lbCounter');
@@ -48,6 +50,9 @@ document.addEventListener('DOMContentLoaded', function () {
       cardEl.setAttribute('aria-expanded', 'true');
 
       modalName.textContent = name;
+      const page = cardEl.dataset.page;
+      modalFoot.hidden = !page;
+      if (page) modalPage.href = page;
       modalBody.innerHTML = `
   <div style="display:flex;flex-direction:column;align-items:center;
 justify-content:center;padding:4rem;gap:1rem;">

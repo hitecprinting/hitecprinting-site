@@ -2009,6 +2009,42 @@ footer {
   flex: 1;
 }
 
+.svc-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.svc-modal-foot[hidden] {
+  display: none;
+}
+
+.svc-modal-foot .btn-primary {
+  padding: 0.7rem 1.3rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .svc-modal-foot {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .svc-modal-foot span {
+    display: none;
+  }
+
+  .svc-modal-foot .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Grid */
 .svc-img-grid {
   display: grid;

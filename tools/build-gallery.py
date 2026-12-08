@@ -20,7 +20,9 @@ What it does
   7. Updates the homepage card stack (HERO_CARDS below): makes small copies of each
      service's photos in images/hero/ and lists them on the cards, so each visit shows a
      random photo of each service. Needs Pillow (pip install pillow).
-  8. Makes a 1200x630 link preview picture for each page in images/share/ (what WhatsApp
+  8. Marks each homepage service tile that has its own page (data-page), so the tile's
+     photo popup shows an "Options & how to order" button to that page.
+  9. Makes a 1200x630 link preview picture for each page in images/share/ (what WhatsApp
      and Facebook show when someone shares the link) and points the page's og:image at it.
 
 Nothing outside the markers is changed.
@@ -203,6 +205,30 @@ RATING_PATTERNS = [
     (r"[\d.]+( on Google \()\d+( reviews\))", rf"{GOOGLE_RATING}\g<1>{GOOGLE_REVIEWS}\g<2>"),
     (r"(Read all )\d+(\s+reviews)", rf"\g<1>{GOOGLE_REVIEWS}\g<2>"),
 ]
+
+
+def link_service_tiles(page_for):
+    """Add data-page="<page>.html" to each homepage service tile that has its own page.
+
+    The tile's photo popup then shows an "Options & how to order" button to that page.
+    Returns the number of tiles linked.
+    """
+    page = read("index.html")
+    linked = 0
+
+    def fix(m):
+        nonlocal linked
+        slug = slugify(html.unescape(m.group(3)).strip())
+        target = page_for.get(slug)
+        linked += bool(target)
+        attr = f' data-page="{target}"' if target else ""
+        return f'<div class="svc-item" data-cat="{m.group(1)}"{attr}>' + m.group(2)
+
+    page = re.sub(r'<div class="svc-item" data-cat="(\w+)"(?: data-page="[^"]*")?>'
+                  r'(\s*<div class="svc-icon">.*?</div>\s*<div class="svc-name">(.*?)</div>)',
+                  fix, page, flags=re.S)
+    write("index.html", page)
+    return linked
 
 
 def update_google_rating():
@@ -442,6 +468,7 @@ def main():
     write("gallery.html", page)
 
     service_pages = fill_service_pages(names_by_slug)
+    tiles_linked = link_service_tiles(find_service_pages())
 
     # Homepage images: the portfolio carousel photos written directly in index.html
     home_images = re.findall(r'<div class="portfolio-card"><img src="([^"]+)"', read("index.html"))
@@ -455,6 +482,7 @@ def main():
         print(f"Service page {name}: {len(images)} photos.")
     if skipped:
         print("No photos yet (not shown in gallery): " + ", ".join(skipped))
+    print(f"Homepage service tiles linked to their page: {tiles_linked}.")
     hero = update_hero_stack()
     if hero:
         counts, made, removed = hero
