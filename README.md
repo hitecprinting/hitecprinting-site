@@ -35,6 +35,12 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 The homepage pop-up galleries pick up new photos automatically (up to 10 per service);
 the gallery page, service pages and sitemap only change when you run the script.
 
+## Updating the Google rating
+
+The rating and review count (e.g. "4.7 from 111 Google reviews") appear on every page.
+To update them, change `GOOGLE_RATING` and `GOOGLE_REVIEWS` at the top of
+`tools/build-gallery.py`, then run `python tools/build-gallery.py`.
+
 ## Adding a service page
 
 Name the page after the service's photo folder (e.g. `stickers.html` for

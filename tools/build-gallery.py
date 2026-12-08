@@ -2,7 +2,7 @@
 Rebuild the photo sections of the gallery and service pages, and the sitemap.
 
 Run this after adding, removing or renaming photos in images/services/,
-or after adding a new service page:
+after adding a new service page, or after changing the Google rating below:
 
     python tools/build-gallery.py
 
@@ -15,6 +15,8 @@ What it does
   4. Fills the photos on each service page, between markers like
      <!-- PHOTOS:wedding-cards:START --> and <!-- PHOTOS:wedding-cards:END -->.
   5. Rewrites sitemap.xml: the homepage, the gallery, every service page and their images.
+  6. Writes the Google rating and review count (GOOGLE_RATING, GOOGLE_REVIEWS below)
+     into every page.
 
 Nothing outside the markers is changed.
 """
@@ -26,6 +28,13 @@ import os
 import re
 import sys
 from urllib.parse import quote
+
+# ---------------------------------------------------------------------------
+# Google rating shown on the site. Copy these from your Google Business Profile
+# every few months, then run this script: every page is updated.
+GOOGLE_RATING = "4.7"
+GOOGLE_REVIEWS = 111
+# ---------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://hitecprinting.in"
@@ -167,6 +176,31 @@ def fill_service_pages(names_by_slug):
     return pages
 
 
+# Where the rating and review count appear in the pages: (pattern, replacement).
+RATING_PATTERNS = [
+    (r'("ratingValue": ")[\d.]+(")', rf"\g<1>{GOOGLE_RATING}\g<2>"),
+    (r'("reviewCount": ")\d+(")', rf"\g<1>{GOOGLE_REVIEWS}\g<2>"),
+    (r"(<strong>)[\d.]+( ★</strong> from )\d+( Google reviews)",
+     rf"\g<1>{GOOGLE_RATING}\g<2>{GOOGLE_REVIEWS}\g<3>"),
+    (r"[\d.]+( on Google \()\d+( reviews\))", rf"{GOOGLE_RATING}\g<1>{GOOGLE_REVIEWS}\g<2>"),
+    (r"(Read all )\d+(\s+reviews)", rf"\g<1>{GOOGLE_REVIEWS}\g<2>"),
+]
+
+
+def update_google_rating():
+    """Write GOOGLE_RATING and GOOGLE_REVIEWS into every page. Returns the pages changed."""
+    changed = []
+    for file in sorted(glob.glob(path("*.html"))):
+        name = os.path.basename(file)
+        text = new = read(name)
+        for pattern, repl in RATING_PATTERNS:
+            new = re.sub(pattern, repl, new)
+        if new != text:
+            write(name, new)
+            changed.append(name)
+    return changed
+
+
 def build_sitemap(entries):
     today = datetime.date.today().isoformat()
     out = [
@@ -226,6 +260,9 @@ def main():
         print(f"Service page {name}: {len(images)} photos.")
     if skipped:
         print("No photos yet (not shown in gallery): " + ", ".join(skipped))
+    rated = update_google_rating()
+    print(f"Google rating {GOOGLE_RATING} from {GOOGLE_REVIEWS} reviews: "
+          + (f"updated {', '.join(rated)}." if rated else "already up to date on every page."))
     print("Updated gallery.html, service pages and sitemap.xml.")
 
 
