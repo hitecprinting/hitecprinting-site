@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hitecprinting.in/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/wedding%20card.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/brochure.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/foam%20board.webp</image:loc></image:image>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://hitecprinting.in/gallery.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/2.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/3.webp</image:loc></image:image>
@@ -88,8 +88,22 @@
     <image:image><image:loc>https://hitecprinting.in/images/services/cartons/2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hitecprinting.in/bill-books-letterheads.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/services/bill-books/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/receipt-books/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/letterheads/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/letterpads/1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://hitecprinting.in/calendars-diaries.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/services/calendars/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/diaries/1.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hitecprinting.in/flex-banners.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/banners/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/banners/2.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/banners/3.webp</image:loc></image:image>
@@ -103,19 +117,34 @@
   </url>
   <url>
     <loc>https://hitecprinting.in/id-cards.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/id-cards/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/lanyards/1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hitecprinting.in/invitation-cards.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/services/invitation-cards/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/invitation-cards/2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/birthday-cards/1.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hitecprinting.in/menu-cards.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/tent-cards/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/tent-cards/2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://hitecprinting.in/pamphlets-brochures.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://hitecprinting.in/images/services/pamphlets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/brochures/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/leaflets/1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hitecprinting.in/images/services/flyers/1.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://hitecprinting.in/stickers-labels.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/stickers/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/stickers/2.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/stickers/3.webp</image:loc></image:image>
@@ -126,7 +155,7 @@
   </url>
   <url>
     <loc>https://hitecprinting.in/visiting-cards.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/2.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/visiting-cards/3.webp</image:loc></image:image>
@@ -137,7 +166,7 @@
   </url>
   <url>
     <loc>https://hitecprinting.in/wedding-cards.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/1.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/2.webp</image:loc></image:image>
     <image:image><image:loc>https://hitecprinting.in/images/services/wedding-cards/3.webp</image:loc></image:image>

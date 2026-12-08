@@ -9,12 +9,14 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 - `index.html`: homepage
 - `gallery.html`: printing samples gallery (photo section is generated, see below)
 - `wedding-cards.html`, `visiting-cards.html`, `stickers-labels.html`, `flex-banners.html`,
-  `menu-cards.html`, `id-cards.html`: service pages
+  `menu-cards.html`, `id-cards.html`, `calendars-diaries.html`, `bill-books-letterheads.html`,
+  `pamphlets-brochures.html`, `invitation-cards.html`: service pages
   (photo sections are generated; one page can show several services' photos)
 - `404.html`: page-not-found page
 - `css/style.css`: styles shared by all pages
 - `js/main.js`: homepage scripts; `js/site.js`: gallery and service page scripts
 - `images/services/<service-name>/1.webp, 2.webp, ...`: photos for each service
+- `images/share/`: link preview pictures shown when a page is shared on WhatsApp or Facebook (generated)
 - `images/hero/`: small copies of service photos for the homepage card stack (generated, see below)
 - `sitemap.xml`: generated, see below
 - `_notes/`: guides and notes about the site and Google Business Profile. Folders starting

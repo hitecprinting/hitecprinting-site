@@ -20,6 +20,8 @@ What it does
   7. Updates the homepage card stack (HERO_CARDS below): makes small copies of each
      service's photos in images/hero/ and lists them on the cards, so each visit shows a
      random photo of each service. Needs Pillow (pip install pillow).
+  8. Makes a 1200x630 link preview picture for each page in images/share/ (what WhatsApp
+     and Facebook show when someone shares the link) and points the page's og:image at it.
 
 Nothing outside the markers is changed.
 """
@@ -219,6 +221,7 @@ def update_google_rating():
 
 HERO_DIR = "images/hero"
 HERO_WIDTH, HERO_MAX_HEIGHT = 600, 800
+SHARE_DIR = "images/share"
 
 
 def update_hero_stack():
@@ -268,6 +271,129 @@ def update_hero_stack():
             os.remove(file)
             removed += 1
     return counts, made, removed
+
+
+def cover(im, w, h):
+    """Scale and centre-crop an image to fill w x h."""
+    im = im.convert("RGB")
+    scale = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left, top = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((left, top, left + w, top + h))
+
+
+def font(name, size):
+    from PIL import ImageFont
+    for f in (name, os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", name)):
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
+def wrap(draw, text, fnt, width):
+    lines, line = [], ""
+    for word in text.split():
+        test = f"{line} {word}".strip()
+        if line and draw.textlength(test, font=fnt) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = test
+    return lines + [line]
+
+
+def draw_share_image(headline, photos):
+    """A 1200x630 picture for link previews (WhatsApp, Facebook): text left, photos right."""
+    from PIL import ImageDraw
+    W, H, PW = 1200, 630, 500
+    img = Image.new("RGB", (W, H), "#0f0e0d")
+    if len(photos) == 1:
+        with Image.open(path(photos[0])) as im:
+            img.paste(cover(im, PW, H), (W - PW, 0))
+    else:
+        cw, ch = (PW - 6) // 2, (H - 6) // 2
+        for i, src in enumerate(photos[:4]):
+            with Image.open(path(src)) as im:
+                img.paste(cover(im, cw, ch), (W - PW + (i % 2) * (cw + 6), (i // 2) * (ch + 6)))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 10, H), fill="#e63b1f")
+    x, text_w = 64, W - PW - 64 - 48
+
+    with Image.open(path("images/hitec_rounded.webp")) as logo:
+        logo = logo.convert("RGBA").resize((72, 72), Image.LANCZOS)
+        img.paste(logo, (x, 54), logo)
+    d.text((x + 90, 56), "HI-TEC", font=font("georgiab.ttf", 34), fill="white")
+    d.text((x + 92, 100), "PRINTING SOLUTIONS", font=font("segoeuib.ttf", 17), fill="#9e9790")
+
+    # Largest headline that fits, with "in Vijayawada" below, between y=170 and y=480
+    size = 66
+    while True:
+        hf = font("georgiab.ttf", size)
+        lines = wrap(d, headline, hf, text_w)
+        lh = round(size * 1.18)
+        block = len(lines) * lh + round(size * 0.95) + 6
+        if block <= 300 or size <= 36:
+            break
+        size -= 2
+    y = 170 + (310 - block) // 2
+    for line in lines:
+        d.text((x, y), line, font=hf, fill="white")
+        y += lh
+    d.text((x, y + 6), "in Vijayawada", font=font("georgiai.ttf", round(size * 0.8)), fill="#c9952a")
+
+    small = font("segoeui.ttf", 22)
+    d.text((x, 496), "★", font=font("seguisym.ttf", 22), fill="#c9952a")
+    d.text((x + 28, 498), f"{GOOGLE_RATING} on Google  ·  Since 1985  ·  Gandhi Nagar", font=small, fill="#c9c2b8")
+    pf = font("segoeuib.ttf", 24)
+    phone = "+91 98481 79981"
+    pw = d.textlength(phone, font=pf)
+    d.rounded_rectangle((x, 540, x + pw + 40, 586), radius=23, fill="#e63b1f")
+    d.text((x + 20, 545), phone, font=pf, fill="white")
+    return img
+
+
+def update_share_images(service_pages):
+    """Make images/share/<page>.jpg for each page and point its og:image at it.
+
+    Returns the pages whose picture changed.
+    """
+    if Image is None:
+        print("Link preview pictures not updated: install Pillow first (pip install pillow).")
+        return []
+    import io
+    os.makedirs(path(SHARE_DIR), exist_ok=True)
+    firsts = [p[0] for _, folders in HERO_CARDS for p in [find_photos(folders[0])] if p]
+    plans = [("index.html", "Wedding cards, visiting cards, flex & more", firsts[:4]),
+             ("gallery.html", "Printing samples from our shop", firsts[2:6])]
+    for name, _, _ in service_pages:
+        page = read(name)
+        tag = re.search(r'<div class="section-tag">(.*?)</div>', page)
+        hero = re.search(r'class="sp-hero-img[^"]*" href="([^"]+)"', page)
+        if tag and hero:
+            plans.append((name, html.unescape(tag.group(1)) + " printing", [hero.group(1)]))
+    changed = []
+    for name, headline, photos in plans:
+        out = f"{SHARE_DIR}/{name[:-5]}.jpg"
+        buf = io.BytesIO()
+        draw_share_image(headline, photos).save(buf, "JPEG", quality=85, optimize=True)
+        old = open(path(out), "rb").read() if os.path.exists(path(out)) else b""
+        if buf.getvalue() != old:
+            with open(path(out), "wb") as f:
+                f.write(buf.getvalue())
+            changed.append(name)
+        page = read(name)
+        tag = f'<meta property="og:image" content="{SITE}/{out}" />'
+        extra = ('\n  <meta property="og:image:width" content="1200" />'
+                 '\n  <meta property="og:image:height" content="630" />'
+                 '\n  <meta name="twitter:card" content="summary_large_image" />')
+        new = re.sub(r'<meta property="og:image" content="[^"]*" />', lambda _: tag, page, count=1)
+        if "og:image:width" not in new:
+            new = new.replace(tag, tag + extra, 1)
+        if new != page:
+            write(name, new)
+    return changed
 
 
 def build_sitemap(entries):
@@ -337,6 +463,8 @@ def main():
     rated = update_google_rating()
     print(f"Google rating {GOOGLE_RATING} from {GOOGLE_REVIEWS} reviews: "
           + (f"updated {', '.join(rated)}." if rated else "already up to date on every page."))
+    shared = update_share_images(service_pages)
+    print("Link preview pictures: " + (f"updated {', '.join(shared)}." if shared else "up to date."))
     print("Updated gallery.html, service pages and sitemap.xml.")
 
 

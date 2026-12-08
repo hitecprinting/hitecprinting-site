@@ -10,6 +10,11 @@ Things to do later for the website and Google Business Profile.
 - [ ] Ask happy customers to mention what they printed in their review ("wedding cards", "ID cards for our school")
 
 ## Website
+- [ ] After pushing, request indexing in Search Console for the 4 new pages: calendars-diaries.html,
+      bill-books-letterheads.html, pamphlets-brochures.html, invitation-cards.html
+- [ ] Test the WhatsApp preview: send https://hitecprinting.in to yourself on WhatsApp (old chats may
+      still show the old preview for a while)
+- [ ] Add real calendar, diary, bill book and invitation card photos from actual jobs
 - [ ] Add real menu card photos: create `images/services/menu-cards/` and add 1.webp, 2.webp, ...
 - [ ] Add more real ID card and lanyard photos (`images/services/id-cards/`, `images/services/lanyards/`)
 - [ ] Add photos for the services that have none yet: Button Badges, Greeting Cards, Event Wristbands,
