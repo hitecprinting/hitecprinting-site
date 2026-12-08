@@ -665,3 +665,23 @@ Message failed to send.<br>
     schedule();
   }
 })();
+
+/* ── WhatsApp links: on computers, open the chat in WhatsApp Web directly ──
+   wa.me links open the WhatsApp app straight away on phones, but on a computer they
+   show an extra "Open app / Continue to WhatsApp Web" page. Skip that page on computers. */
+(function () {
+  var ua = navigator.userAgent;
+  var isPhoneOrTablet = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPad asking for the desktop site
+  if (isPhoneOrTablet) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var link = new URL(a.href);
+    var text = link.searchParams.get('text');
+    var url = 'https://web.whatsapp.com/send?phone=' + link.pathname.slice(1) +
+      (text ? '&text=' + encodeURIComponent(text) : '');
+    e.preventDefault();
+    window.open(url, '_blank', 'noopener');
+  });
+})();
