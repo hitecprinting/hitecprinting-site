@@ -555,3 +555,113 @@ Message failed to send.<br>
     track(".wa-float", 'whatsapp_float_click');
   })();
 });
+
+/* ── HERO: stack of real-work sample cards ── */
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Every few seconds the front card slides away and goes to the back.
+  // Visitors can also pick a card with the service buttons, the arrows or a swipe;
+  // the rotation then waits until they have left it alone for RESUME_AFTER.
+  const stack = document.querySelector('.hs-stack');
+  if (stack) {
+    const DELAY = 3500;          // time each card stays in front
+    const RESUME_AFTER = 4000;   // after a visitor picks a card, wait this long before rotating again
+    const cards = Array.from(stack.querySelectorAll('.hs-card'));
+    const chips = Array.from(document.querySelectorAll('.hs-chip'));
+    let front = 0;
+    let waiting = false; // a visitor just picked a card: hold it for a while
+    let paused = false;  // mouse or keyboard focus is on the stack
+    let timer = null;
+    let waitTimer = null;
+
+    const place = () => cards.forEach((card, i) => {
+      const pos = (i - front + cards.length) % cards.length;
+      card.dataset.pos = pos < 3 ? pos : 3;
+    });
+
+    const markChip = () => chips.forEach(chip => {
+      const on = Number(chip.dataset.card) === front;
+      chip.classList.toggle('is-active', on);
+      chip.classList.remove('is-timing');
+      if (on && !waiting && !paused && !reduceMotion) {
+        void chip.offsetWidth; // restart the fill animation
+        chip.classList.add('is-timing');
+      }
+    });
+
+    const schedule = () => {
+      clearTimeout(timer);
+      markChip();
+      if (waiting || paused || reduceMotion || cards.length < 2) return;
+      timer = setTimeout(() => {
+        if (document.hidden || !stack.offsetParent) return schedule();
+        goTo((front + 1) % cards.length, 1);
+      }, DELAY);
+    };
+
+    // dir 1: front card slides away to the back. dir -1: the chosen card slides in from the side.
+    const goTo = (i, dir) => {
+      if (i === front) return;
+      const leaving = cards[front];
+      if (dir < 0) {
+        const incoming = cards[i];
+        incoming.style.transition = 'none';
+        incoming.dataset.pos = 'out';
+        void incoming.offsetWidth;
+        incoming.style.transition = '';
+        front = i;
+        place();
+      } else {
+        front = i;
+        place();
+        leaving.dataset.pos = 'out';
+        setTimeout(place, 700);
+      }
+      schedule();
+    };
+
+    // The visitor picked a card: hold it, then rotate again once they leave it alone.
+    // The fill on the button starts DELAY before the next card, so they see it coming.
+    const pick = (i, dir) => {
+      waiting = true;
+      clearTimeout(waitTimer);
+      waitTimer = setTimeout(() => { waiting = false; schedule(); }, RESUME_AFTER - DELAY);
+      goTo(i, dir);
+    };
+    const step = (dir) => pick((front + dir + cards.length) % cards.length, dir);
+
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const i = Number(chip.dataset.card);
+      pick(i, i > front ? 1 : -1);
+    }));
+    stack.querySelector('.hs-prev')?.addEventListener('click', () => step(-1));
+    stack.querySelector('.hs-next')?.addEventListener('click', () => step(1));
+
+    // Swipe on phones: left = next, right = previous. A swipe doesn't open the card's link.
+    let startX = 0, startY = 0, swiped = false;
+    stack.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiped = false;
+    }, { passive: true });
+    stack.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        swiped = true;
+        step(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    stack.addEventListener('click', (e) => {
+      if (swiped && e.target.closest('.hs-card')) { e.preventDefault(); swiped = false; }
+    });
+
+    const setPaused = (p) => { paused = p; schedule(); };
+    stack.addEventListener('mouseenter', () => setPaused(true));
+    stack.addEventListener('mouseleave', () => setPaused(false));
+    stack.addEventListener('focusin', () => setPaused(true));
+    stack.addEventListener('focusout', () => setPaused(false));
+
+    place();
+    schedule();
+  }
+})();

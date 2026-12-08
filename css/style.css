@@ -596,7 +596,7 @@ h2.display-gold em {
   font-size: 0.9rem;
 }
 
-/* ── HERO VISUAL — Card Stack ── */
+/* ── HERO VISUAL ── */
 .hero-visual {
   position: relative;
   z-index: 1;
@@ -606,115 +606,149 @@ h2.display-gold em {
   animation: fadeUp 0.6s 0.2s ease both;
 }
 
-.hero-card-stack {
+/* Stack of real-work sample cards, with arrows and service buttons */
+.hero-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.78);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  backdrop-filter: blur(4px);
+}
+
+.hero-label i {
+  font-size: 0.7rem;
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.hs-card:hover .hero-label i { transform: translateX(3px); }
+
+.hs-stack {
   position: relative;
-  width: 340px;
-  height: 380px;
+  width: 300px;
+  height: 400px;
+  margin: 0 auto 30px;
+  left: -15px; /* the back cards stick out 30px to the right: shift left so the whole stack looks centred */
 }
 
-.print-card {
+.hs-card {
   position: absolute;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem;
-  transition: transform 0.3s ease;
+  inset: 0;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 6px solid #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  transition: transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.7s ease;
 }
 
-.print-card:hover {
-  transform: translateY(-8px) rotate(0deg) !important;
-}
-
-.pc1 {
-  width: 280px;
-  height: 320px;
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
-  top: 30px;
-  left: 30px;
-  transform: rotate(-6deg);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-}
-
-.pc2 {
-  width: 280px;
-  height: 320px;
-  background: linear-gradient(135deg, var(--accent), #ff6b4a);
-  top: 10px;
-  left: 10px;
-  transform: rotate(-2deg);
-  box-shadow: 0 20px 60px rgba(230, 59, 31, 0.3);
-}
-
-.pc3 {
-  width: 280px;
-  height: 320px;
-  background: linear-gradient(135deg, #f8f5f0, #fff);
-  top: 0;
-  left: 0;
-  transform: rotate(2deg);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  border: 1px solid var(--border);
-}
-
-.pc3 .card-center-logo {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -60%);
-  width: 120px;
-  height: 120px;
+.hs-card img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-}
-
-.card-line {
-  height: 3px;
-  border-radius: 2px;
-  margin-bottom: 0.5rem;
-}
-
-.pc2 .card-line {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.pc2 .card-line.short {
-  width: 60%;
-}
-
-.pc2-icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.pc3 .card-dots {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 1rem;
-}
-
-.pc3 .card-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  border-radius: 9px;
   display: block;
 }
 
-.pc3 .card-logo {
-  font-family: var(--ff-serif);
-  font-weight: 900;
-  font-size: 1.4rem;
+.hs-card .hero-label { opacity: 0; transition: opacity 0.4s ease; }
+.hs-card[data-pos="0"] .hero-label { opacity: 1; }
+
+.hs-card[data-pos="0"] { z-index: 4; transform: rotate(2deg); }
+.hs-card[data-pos="1"] { z-index: 3; transform: translate(18px, 14px) rotate(-3deg) scale(0.97); pointer-events: none; }
+.hs-card[data-pos="2"] { z-index: 2; transform: translate(34px, 28px) rotate(-7deg) scale(0.94); pointer-events: none; }
+.hs-card[data-pos="3"] { z-index: 1; transform: translate(34px, 28px) rotate(-7deg) scale(0.9); opacity: 0; pointer-events: none; }
+.hs-card[data-pos="out"] { z-index: 5; transform: translate(-70px, 20px) rotate(-14deg); opacity: 0; pointer-events: none; }
+.hs-card[data-pos="0"]:hover { transform: rotate(0deg) translateY(-6px); }
+
+/* Arrows beside the stack */
+.hs-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.pc3 .card-logo span {
-  color: var(--accent);
+.hs-arrow:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hs-arrow:active { transform: scale(0.92); }
+.hs-prev { left: -60px; }
+.hs-next { right: -72px; }
+
+/* Service buttons under the stack */
+.hs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 340px;
+  margin: 0.4rem auto 0;
 }
 
-.pc3 .card-tag {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 0.3rem;
+.hs-chip {
+  position: relative;
+  overflow: hidden;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hs-chip > span { position: relative; }
+.hs-chip:hover { border-color: var(--accent); color: var(--accent); }
+.hs-chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* The active button fills up until the next card comes forward */
+.hs-chip.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.28);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.hs-chip.is-active.is-timing::before { animation: hsChipFill 3.5s linear forwards; }
+
+@keyframes hsChipFill { to { transform: scaleX(1); } }
+
+@media (max-width: 960px) {
+  .hs-stack { width: 240px; height: 320px; }
+}
+
+@media (max-width: 480px) {
+  .hs-stack { width: 220px; height: 293px; }
+  .hs-arrow { width: 36px; height: 36px; margin-top: -18px; font-size: 0.8rem; }
+  .hs-prev { left: -44px; }
+  .hs-next { right: -58px; }
 }
 
 @keyframes fadeUp {
@@ -756,47 +790,6 @@ h2.display-gold em {
 
   .hero-visual {
     margin-top: 2.5rem;
-  }
-
-  .hero-card-stack {
-    width: 240px;
-    height: 270px;
-  }
-
-  .print-card {
-    width: 200px !important;
-    height: 228px !important;
-    padding: 1.1rem;
-  }
-
-  .pc1 {
-    top: 22px !important;
-    left: 22px !important;
-  }
-
-  .pc2 {
-    top: 8px !important;
-    left: 8px !important;
-  }
-
-  .pc3 {
-    top: 0 !important;
-    left: 0 !important;
-  }
-
-  .pc2-icon {
-    font-size: 1.8rem;
-  }
-
-  .pc3 .card-logo {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-card-stack {
-    transform: scale(0.78);
-    transform-origin: top center;
   }
 }
 

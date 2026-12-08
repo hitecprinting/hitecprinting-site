@@ -17,6 +17,9 @@ What it does
   5. Rewrites sitemap.xml: the homepage, the gallery, every service page and their images.
   6. Writes the Google rating and review count (GOOGLE_RATING, GOOGLE_REVIEWS below)
      into every page.
+  7. Updates the homepage card stack (HERO_CARDS below): makes small copies of each
+     service's photos in images/hero/ and lists them on the cards, so each visit shows a
+     random photo of each service. Needs Pillow (pip install pillow).
 
 Nothing outside the markers is changed.
 """
@@ -35,6 +38,19 @@ from urllib.parse import quote
 GOOGLE_RATING = "4.7"
 GOOGLE_REVIEWS = 111
 # ---------------------------------------------------------------------------
+
+# Homepage card stack: each card's link, and the photo folders it picks a random photo from.
+HERO_CARDS = [
+    ("wedding-cards.html", ["wedding-cards"]),
+    ("visiting-cards.html", ["visiting-cards"]),
+    ("flex-banners.html", ["banners", "flex-vinyl", "standee", "display-boards"]),
+    ("id-cards.html", ["id-cards", "lanyards"]),
+    ("stickers-labels.html", ["stickers", "labels"]),
+    ("menu-cards.html", ["tent-cards"]),
+]
+# Photos to keep off the homepage stack, e.g. "visiting-cards/5". Square or landscape
+# photos are left out automatically, because they crop badly in a tall card.
+HERO_SKIP = set()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://hitecprinting.in"
@@ -201,6 +217,59 @@ def update_google_rating():
     return changed
 
 
+HERO_DIR = "images/hero"
+HERO_WIDTH, HERO_MAX_HEIGHT = 600, 800
+
+
+def update_hero_stack():
+    """Make small copies of the stack photos and list them on the homepage cards.
+
+    Returns (number of photos per card, copies made, copies removed).
+    """
+    if Image is None:
+        print("Homepage card stack not updated: install Pillow first (pip install pillow).")
+        return None
+    os.makedirs(path(HERO_DIR), exist_ok=True)
+    page = read("index.html")
+    wanted, made, counts = set(), 0, []
+    for href, folders in HERO_CARDS:
+        entries = []
+        for folder in folders:
+            for src in find_photos(folder):
+                n = os.path.basename(src)[:-5]
+                if f"{folder}/{n}" in HERO_SKIP:
+                    continue
+                name = f"{folder}-{n}.webp"
+                out = path(HERO_DIR, name)
+                if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path(src)):
+                    with Image.open(path(src)) as im:
+                        if im.height < im.width * 1.2:  # square or landscape
+                            continue
+                        h = round(im.height * HERO_WIDTH / im.width)
+                        small = im.convert("RGB").resize((HERO_WIDTH, h), Image.LANCZOS)
+                    if h > HERO_MAX_HEIGHT:  # trim very tall photos to 3:4, keeping the middle
+                        top = (h - HERO_MAX_HEIGHT) // 2
+                        small = small.crop((0, top, HERO_WIDTH, top + HERO_MAX_HEIGHT))
+                    small.save(out, quality=78, method=6)
+                    made += 1
+                with Image.open(out) as im:
+                    entries.append(f"{name}:{im.height}")
+                wanted.add(name)
+        card = re.compile(r'(<a class="hs-card" href="' + re.escape(href) + r'" data-photos=")[^"]*(")')
+        if not card.search(page):
+            print(f"Homepage card stack: no card links to {href}, skipped.")
+            continue
+        page = card.sub(lambda m: m.group(1) + " ".join(entries) + m.group(2), page)
+        counts.append((href, len(entries)))
+    write("index.html", page)
+    removed = 0
+    for file in glob.glob(path(HERO_DIR, "*.webp")):
+        if os.path.basename(file) not in wanted:
+            os.remove(file)
+            removed += 1
+    return counts, made, removed
+
+
 def build_sitemap(entries):
     today = datetime.date.today().isoformat()
     out = [
@@ -260,6 +329,11 @@ def main():
         print(f"Service page {name}: {len(images)} photos.")
     if skipped:
         print("No photos yet (not shown in gallery): " + ", ".join(skipped))
+    hero = update_hero_stack()
+    if hero:
+        counts, made, removed = hero
+        print("Homepage card stack: " + ", ".join(f"{h[:-5]} {n}" for h, n in counts)
+              + f" photos ({made} new, {removed} removed).")
     rated = update_google_rating()
     print(f"Google rating {GOOGLE_RATING} from {GOOGLE_REVIEWS} reviews: "
           + (f"updated {', '.join(rated)}." if rated else "already up to date on every page."))

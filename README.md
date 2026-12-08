@@ -15,6 +15,7 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 - `css/style.css`: styles shared by all pages
 - `js/main.js`: homepage scripts; `js/site.js`: gallery and service page scripts
 - `images/services/<service-name>/1.webp, 2.webp, ...`: photos for each service
+- `images/hero/`: small copies of service photos for the homepage card stack (generated, see below)
 - `sitemap.xml`: generated, see below
 - `_notes/`: guides and notes about the site and Google Business Profile. Folders starting
   with `_` are not published on the website.
@@ -33,7 +34,13 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 3. Preview with VS Code Live Server, then commit and push.
 
 The homepage pop-up galleries pick up new photos automatically (up to 10 per service);
-the gallery page, service pages and sitemap only change when you run the script.
+the gallery page, service pages, homepage card stack and sitemap only change when you run the script.
+
+The homepage card stack shows a random photo of each service on every visit. The script makes
+a small copy of each photo in `images/hero/`. Which folders each card uses is set in `HERO_CARDS`
+at the top of `tools/build-gallery.py`; to keep a photo off the homepage, add it to `HERO_SKIP`
+(e.g. `"visiting-cards/5"`). Square and landscape photos are left out automatically.
+The script needs Pillow: `pip install pillow`.
 
 ## Updating the Google rating
 

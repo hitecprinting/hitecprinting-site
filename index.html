@@ -194,27 +194,54 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-card-stack">
-          <div class="print-card pc1">
-            <div class="card-line" style="background:rgba(255,255,255,0.15)"></div>
-            <div class="card-line short" style="background:rgba(255,255,255,0.1); width:50%"></div>
+        <!-- Real work: a stack of sample cards with arrows and service buttons -->
+        <div class="hs-wrap">
+          <div class="hs-stack" aria-label="Examples of our printing work">
+            <button type="button" class="hs-arrow hs-prev" aria-label="Previous sample"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="hs-arrow hs-next" aria-label="Next sample"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            <a class="hs-card" href="wedding-cards.html" data-photos="wedding-cards-1.webp:800 wedding-cards-2.webp:791 wedding-cards-3.webp:750">
+              <img alt="Wedding invitation card printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="800" loading="lazy" decoding="async">
+              <span class="hero-label">Wedding Cards <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="hs-card" href="visiting-cards.html" data-photos="visiting-cards-1.webp:800 visiting-cards-2.webp:800 visiting-cards-3.webp:791 visiting-cards-4.webp:800 visiting-cards-5.webp:800 visiting-cards-6.webp:800 visiting-cards-7.webp:800">
+              <img alt="Visiting card printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="800" loading="lazy" decoding="async">
+              <span class="hero-label">Visiting Cards <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="hs-card" href="flex-banners.html" data-photos="banners-1.webp:750 banners-2.webp:791 flex-vinyl-1.webp:750 standee-1.webp:750 display-boards-1.webp:750 display-boards-2.webp:791 display-boards-3.webp:791 display-boards-4.webp:791 display-boards-5.webp:750">
+              <img alt="Flex banner, standee or board printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="750" loading="lazy" decoding="async">
+              <span class="hero-label">Flex &amp; Banners <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="hs-card" href="id-cards.html" data-photos="id-cards-1.webp:800 lanyards-1.webp:750">
+              <img alt="ID card or lanyard printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="800" loading="lazy" decoding="async">
+              <span class="hero-label">ID Cards &amp; Lanyards <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="hs-card" href="stickers-labels.html" data-photos="stickers-1.webp:750 stickers-2.webp:750 stickers-3.webp:800 stickers-4.webp:800 stickers-5.webp:800 labels-1.webp:750 labels-2.webp:750">
+              <img alt="Stickers or labels printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="750" loading="lazy" decoding="async">
+              <span class="hero-label">Stickers &amp; Labels <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a class="hs-card" href="menu-cards.html" data-photos="tent-cards-1.webp:750 tent-cards-2.webp:791">
+              <img alt="Table tent card printed by HI-TEC Printing Solutions, Vijayawada" width="600" height="791" loading="lazy" decoding="async">
+              <span class="hero-label">Menu Cards &amp; Table Tents <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
           </div>
-          <div class="print-card pc2">
-            <div class="pc2-icon">🖨️</div>
-            <div class="card-line"></div>
-            <div class="card-line short"></div>
-          </div>
-
-          <div class="print-card pc3">
-            <img src="images/hitec_logo-removebg.webp" alt="HI-TEC" class="card-center-logo" fetchpriority="high"
-              width="500" height="500">
-            <div class="card-dots">
-              <span style="background:var(--accent)"></span>
-              <span style="background:var(--gold)"></span>
-              <span style="background:var(--ink)"></span>
-            </div>
-            <div class="card-logo">HI-TEC</div>
-            <div class="card-tag">Printing Solutions</div>
+          <script>
+            // Show a different sample photo of each service on every visit. The <img> tags
+            // have no src until now, so only the 6 chosen photos are downloaded.
+            document.querySelectorAll('.hs-card[data-photos]').forEach(function (card) {
+              var photos = card.getAttribute('data-photos').split(' ');
+              var pick = photos[Math.floor(Math.random() * photos.length)].split(':');
+              var img = card.querySelector('img');
+              img.src = 'images/hero/' + pick[0];
+              img.height = Number(pick[1]);
+            });
+          </script>
+          <div class="hs-chips" role="group" aria-label="Choose a service">
+            <button type="button" class="hs-chip is-active" data-card="0"><span>Wedding</span></button>
+            <button type="button" class="hs-chip" data-card="1"><span>Visiting</span></button>
+            <button type="button" class="hs-chip" data-card="2"><span>Flex</span></button>
+            <button type="button" class="hs-chip" data-card="3"><span>ID Cards</span></button>
+            <button type="button" class="hs-chip" data-card="4"><span>Stickers</span></button>
+            <button type="button" class="hs-chip" data-card="5"><span>Menus</span></button>
           </div>
         </div>
       </div>
