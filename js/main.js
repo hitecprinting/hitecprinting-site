@@ -336,9 +336,6 @@ justify-content:center;padding:4rem;gap:1rem;">
 
   (function () { emailjs.init("vCKSc3VokDoZUjDKd"); })();
 
-  window.addEventListener('load', function () {
-    setTimeout(function () { document.getElementById('preloader').classList.add('hidden'); }, 500);
-  });
   document.getElementById('preloader').addEventListener('click', function () { this.classList.add('hidden'); });
 
   const navbar = document.getElementById('navbar');

@@ -73,7 +73,7 @@ button {
   justify-content: center;
   flex-direction: column;
   gap: 28px;
-  transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s;
 }
 
 #preloader.hidden {
@@ -95,7 +95,7 @@ button {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid rgba(255, 255, 255, 0.15);
-  animation: plLogoIn 0.6s 0.3s var(--ease-out) both;
+  animation: plLogoIn 0.45s 0.05s var(--ease-out) both;
 }
 
 .pl-wordmark {
@@ -104,7 +104,7 @@ button {
   font-weight: 900;
   color: #fff;
   letter-spacing: -0.02em;
-  animation: plLogoIn 0.6s 0.45s var(--ease-out) both;
+  animation: plLogoIn 0.45s 0.15s var(--ease-out) both;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -117,7 +117,7 @@ button {
   color: rgba(255, 255, 255, 0.7);
   letter-spacing: 0.05em;
   margin-top: 2px;
-  animation: plLogoIn 0.6s 0.5s var(--ease-out) both;
+  animation: plLogoIn 0.45s 0.2s var(--ease-out) both;
 }
 
 .pl-wordmark em {
@@ -150,7 +150,7 @@ button {
   width: 0;
   background: linear-gradient(90deg, var(--gold), var(--accent));
   border-radius: 99px;
-  animation: plBarFill 1.9s 0.5s var(--ease-out) forwards;
+  animation: plBarFill 0.8s 0.1s var(--ease-out) forwards;
 }
 
 @keyframes plBarFill {
@@ -165,7 +165,7 @@ button {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.3);
-  animation: plLogoIn 0.6s 0.6s both;
+  animation: plLogoIn 0.45s 0.25s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -873,16 +873,32 @@ h2.display-gold em {
   padding: 110px 5vw;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6rem;
+  gap: 4rem 6rem;
   align-items: center;
   max-width: 1360px;
   margin: 0 auto;
 }
 
+/* the four "why us" cards sit below the intro and the dark panel, two per row */
+#about .why-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column; /* first two cards on the left, last two on the right */
+  gap: 1rem 1.5rem;
+}
+
 @media (max-width: 900px) {
   #about {
     grid-template-columns: 1fr;
-    gap: 4rem;
+    gap: 3rem;
+  }
+
+  #about .why-cards {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
 }
 
@@ -987,6 +1003,23 @@ h2.display-gold em {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+}
+
+@media (max-width: 480px) {
+  .ap-row {
+    gap: 1rem;
+  }
+
+  .about-panel {
+    padding: 36px 28px;
+  }
+
+  .ap-row .ap-desc {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 .ap-num {
@@ -1002,57 +1035,6 @@ h2.display-gold em {
   color: rgba(255, 255, 255, 0.4);
   text-transform: uppercase;
   letter-spacing: 0.07em;
-}
-
-.ap-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ap-chip {
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.75rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.mv-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.mv-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 1.25rem;
-}
-
-.mv-head {
-  font-family: var(--ff-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.mv-craft .mv-head {
-  color: var(--gold);
-}
-
-.mv-promise .mv-head {
-  color: #6ec0ff;
-}
-
-.mv-body {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.45);
-  line-height: 1.6;
 }
 
 /* ── SERVICES ── */
@@ -1326,6 +1308,21 @@ h2.display-gold em {
 .testimonials-wrap {
   max-width: 1360px;
   margin: 0 auto;
+}
+
+/* equal-height review cards: stretch every card to the tallest one */
+.testimonials-carousel .owl-stage {
+  display: flex;
+}
+
+.testimonials-carousel .owl-item,
+.testimonials-carousel .item {
+  display: flex;
+}
+
+.testimonials-carousel .item,
+.testimonials-carousel .tcard {
+  width: 100%;
 }
 
 .tcard {
@@ -1734,39 +1731,150 @@ textarea.cf-input {
 footer {
   background: #070706;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 40px 5vw;
+  padding: 56px 5vw 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+/* Homepage only: the black Contact section sits right above the footer,
+   so a red-to-gold line marks where the footer starts. */
+#contact ~ footer {
+  position: relative;
+  border-top: none;
+}
+
+#contact ~ footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5vw;
+  right: 5vw;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 1fr 1fr;
+  gap: 2.5rem 3rem;
   max-width: 1360px;
   margin: 0 auto;
 }
 
 .footer-logo {
   font-family: var(--ff-serif);
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 900;
+  color: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.footer-logo span {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 3px;
+}
+
+.footer-tag {
+  margin: 0.9rem 0 1.3rem;
+  max-width: 260px;
+}
+
+.fhead {
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.flinks {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s;
+}
+
+footer a:hover,
+.flinks a[aria-current="page"] {
   color: #fff;
 }
 
-.footer-logo em {
-  color: var(--accent);
+.flinks a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.fmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent) !important;
+  margin-bottom: 1rem;
+}
+
+.fmore i {
+  font-size: 0.7rem;
+}
+
+.fline {
+  display: flex;
+  gap: 0.7rem;
   font-style: normal;
+  margin-bottom: 0.9rem;
 }
 
-.footer-copy {
+.fline i {
+  color: var(--accent);
+  width: 14px;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.footer-bottom {
+  max-width: 1360px;
+  margin: 2.5rem auto 0;
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.3);
-  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.4);
 }
 
-.footer-copy a {
-  color: var(--gold);
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  footer {
+    padding-top: 44px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .footer-bottom {
+    padding-bottom: 90px;
+  }
 }
 
 .social-row {

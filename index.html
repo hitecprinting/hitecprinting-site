@@ -131,6 +131,20 @@
     </div>
     <p class="pl-label">Preparing your print experience</p>
   </div>
+  <script>
+    /* Short intro: only on the first page of a visit, gone by 1.2 s at most */
+    (function () {
+      var pl = document.getElementById('preloader');
+      var seen = false;
+      try { seen = sessionStorage.getItem('hitecIntro') === '1'; sessionStorage.setItem('hitecIntro', '1'); } catch (e) {}
+      if (seen) { pl.style.display = 'none'; return; }
+      var done = false;
+      function hide() { if (!done) { done = true; pl.classList.add('hidden'); } }
+      function at(ms) { setTimeout(hide, Math.max(0, ms - performance.now())); }
+      at(1200);
+      document.addEventListener('DOMContentLoaded', function () { at(800); });
+    })();
+  </script>
 
   <!-- NAVBAR -->
   <nav id="navbar">
@@ -191,7 +205,7 @@
         <div class="hero-badges">
           <div class="hbadge"><i class="fas fa-calendar-alt"></i> Est. Since 1985</div>
           <div class="hbadge"><i class="fas fa-print"></i> Expert Printing Services</div>
-          <div class="hbadge"><i class="fas fa-truck"></i> Delivery Available</div>
+          <div class="hbadge"><i class="fas fa-truck"></i> Delivery Across India</div>
           <div class="hbadge"><i class="fas fa-shield-alt"></i> Quality Guaranteed</div>
         </div>
       </div>
@@ -279,40 +293,9 @@
         <h2 class="display" style="margin-bottom:1.5rem;">Passion Meets<br><em>Precision</em> in<br>Every Print.</h2>
         <p class="about-lede">We are a passionate team of print experts delivering high-quality digital and offset
           printing solutions for individuals, businesses, and events across Vijayawada and beyond.</p>
-        <a href="#contact" class="btn-primary" style="margin-bottom:2.5rem;">Talk to Us <i
+        <a href="#contact" class="btn-primary">Talk to Us <i
             class="fas fa-arrow-right"></i></a>
-        <div class="why-cards" style="margin-top:2.5rem;">
-          <div class="why-card">
-            <div class="why-icon"><i class="fas fa-medal"></i></div>
-            <div>
-              <div class="wc-title">High-Quality CMYK &amp; Offset Printing</div>
-              <div class="wc-desc">Vivid, accurate colours using state-of-the-art machinery for every single job.</div>
-            </div>
-          </div>
-          <div class="why-card">
-            <div class="why-icon"><i class="fas fa-bolt"></i></div>
-            <div>
-              <div class="wc-title">Fast Turnaround Times</div>
-              <div class="wc-desc">We understand deadlines. Urgent orders handled with zero compromise on quality.</div>
-            </div>
-          </div>
-          <div class="why-card">
-            <div class="why-icon"><i class="fas fa-tag"></i></div>
-            <div>
-              <div class="wc-title">Competitive Pricing</div>
-              <div class="wc-desc">Premium quality at prices that make sense for businesses of every size.</div>
-            </div>
-          </div>
-          <div class="why-card">
-            <div class="why-icon"><i class="fas fa-headset"></i></div>
-            <div>
-              <div class="wc-title">Personalised Customer Support</div>
-              <div class="wc-desc">Real people, real help — from design consultation to final delivery.</div>
-            </div>
-          </div>
-        </div>
       </div>
-
       <div class="about-panel reveal reveal-d2">
         <div>
           <div class="ap-label">Est. 1985 · Vijayawada</div>
@@ -321,35 +304,43 @@
         <div class="ap-divider"></div>
         <div class="ap-row">
           <div>
-            <div class="ap-num">50+</div>
-            <div class="ap-desc">Services Offered</div>
+            <div class="ap-num">4.7 ★</div>
+            <div class="ap-desc">111 Google reviews</div>
           </div>
           <div>
-            <div class="ap-num">40+</div>
-            <div class="ap-desc">Years Active</div>
+            <div class="ap-num">7 Days</div>
+            <div class="ap-desc">Open every week</div>
           </div>
         </div>
-        <div class="ap-divider"></div>
-        <div>
-          <div class="ap-label" style="margin-bottom:10px;">What We Print</div>
-          <div class="ap-chips">
-            <span class="ap-chip">Wedding Cards</span><span class="ap-chip">Banners</span>
-            <span class="ap-chip">Brochures</span><span class="ap-chip">Visiting Cards</span>
-            <span class="ap-chip">ID Cards</span><span class="ap-chip">Books</span>
-            <span class="ap-chip">Posters</span><span class="ap-chip">Stickers</span>
-            <span class="ap-chip">+ More</span>
+      </div>
+
+      <div class="why-cards reveal">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-medal"></i></div>
+          <div>
+            <div class="wc-title">High-Quality CMYK &amp; Offset Printing</div>
+            <div class="wc-desc">Vivid, accurate colours using state-of-the-art machinery for every single job.</div>
           </div>
         </div>
-        <div class="mv-pair">
-          <div class="mv-card mv-craft">
-            <div class="mv-head">Our Craft</div>
-            <div class="mv-body">40 years of perfecting every print — from the first proof to the final cut. Quality is
-              not a feature, it's a habit.</div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-bolt"></i></div>
+          <div>
+            <div class="wc-title">Fast Turnaround Times</div>
+            <div class="wc-desc">We understand deadlines. Urgent orders handled with zero compromise on quality.</div>
           </div>
-          <div class="mv-card mv-promise">
-            <div class="mv-head">Our Promise</div>
-            <div class="mv-body">On time, every time. If you're not happy, we make it right. No fuss, no excuses. Simple
-              as that.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-tag"></i></div>
+          <div>
+            <div class="wc-title">Competitive Pricing</div>
+            <div class="wc-desc">Premium quality at prices that make sense for businesses of every size.</div>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-headset"></i></div>
+          <div>
+            <div class="wc-title">Personalised Customer Support</div>
+            <div class="wc-desc">Real people, real help — from design consultation to final delivery.</div>
           </div>
         </div>
       </div>
@@ -950,23 +941,63 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">HI-TEC</div>
-        <div class="footer-copy">
-          © <span id="currentYear"></span> HI-TEC Printing Solutions. All rights reserved.
+    <div class="footer-grid">
+      <div class="fcol fcol-brand">
+        <a href="#home" class="footer-logo">HI-TEC <span>Printing Solutions</span></a>
+        <p class="footer-tag">Printing press in Gandhi Nagar, Vijayawada, since 1985.</p>
+        <div class="social-row">
+          <a class="soc-link" href="https://www.facebook.com/HitecPrintingSolutions" target="_blank"
+            rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="soc-link" href="https://www.instagram.com/hitec_printing_solutions/" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a class="soc-link" href="https://wa.me/919848179981" target="_blank" rel="noopener noreferrer"
+            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a class="soc-link" href="https://g.page/r/CWGhGEUveUgfEB0/review" target="_blank" rel="noopener noreferrer"
+            aria-label="Review us on Google"><i class="fas fa-star"></i></a>
         </div>
       </div>
-      <div class="social-row">
-        <a class="soc-link" href="https://www.facebook.com/HitecPrintingSolutions" target="_blank"
-          rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a class="soc-link" href="https://www.instagram.com/hitec_printing_solutions/" target="_blank"
-          rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a class="soc-link" href="https://wa.me/919848179981" target="_blank" rel="noopener noreferrer"
-          aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a class="soc-link" href="https://g.page/r/CWGhGEUveUgfEB0/review" target="_blank" rel="noopener noreferrer"
-          aria-label="Review"><i class="fas fa-star"></i></a>
+      <div class="fcol">
+        <p class="fhead">What we print</p>
+        <ul class="flinks">
+          <li><a href="wedding-cards.html">Wedding Cards</a></li>
+          <li><a href="visiting-cards.html">Visiting Cards</a></li>
+          <li><a href="flex-banners.html">Flex &amp; Banners</a></li>
+          <li><a href="id-cards.html">ID Cards</a></li>
+          <li><a href="stickers-labels.html">Stickers &amp; Labels</a></li>
+          <li><a href="menu-cards.html">Menu Cards</a></li>
+          <li><a href="invitation-cards.html">Invitation Cards</a></li>
+          <li><a href="pamphlets-brochures.html">Pamphlets &amp; Brochures</a></li>
+          <li><a href="calendars-diaries.html">Calendars &amp; Diaries</a></li>
+          <li><a href="bill-books-letterheads.html">Bill Books &amp; Letterheads</a></li>
+        </ul>
+        <a class="fmore" href="gallery.html">See the photo gallery <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
+      <div class="fcol">
+        <p class="fhead">Visit us</p>
+        <address class="fline">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <span>26-9-18, Narravari Street,<br>Gandhi Nagar, Vijayawada,<br>Andhra Pradesh 520003</span>
+        </address>
+        <a class="fmore" href="https://www.google.com/maps/place/HI-TEC+Printing+Solutions/@16.517618,80.6251489,17z/data=!3m1!4b1!4m6!3m5!1s0x3a35ef1832a7768b:0x1f48792f4518a161!8m2!3d16.517618!4d80.6251489!16s%2Fg%2F11np5294cq" target="_blank" rel="noopener noreferrer">Get directions <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <p class="fline">
+          <i class="far fa-clock" aria-hidden="true"></i>
+          <span>Mon – Sat: 10 AM – 10 PM<br>Sun: 11 AM – 2 PM</span>
+        </p>
+      </div>
+      <div class="fcol">
+        <p class="fhead">Call or WhatsApp</p>
+        <p class="fline">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          <span><a href="tel:+919848179981">+91 98481 79981</a><br><a href="tel:+919248022575">+91 92480 22575</a></span>
+        </p>
+        <p class="fline">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          <span><a href="https://wa.me/919848179981" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></span>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="currentYear"></span> HI-TEC Printing Solutions, Vijayawada. All rights reserved.
     </div>
   </footer>
 

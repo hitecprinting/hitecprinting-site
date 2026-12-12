@@ -204,6 +204,8 @@ RATING_PATTERNS = [
      rf"\g<1>{GOOGLE_RATING}\g<2>{GOOGLE_REVIEWS}\g<3>"),
     (r"[\d.]+( on Google \()\d+( reviews\))", rf"{GOOGLE_RATING}\g<1>{GOOGLE_REVIEWS}\g<2>"),
     (r"(Read all )\d+(\s+reviews)", rf"\g<1>{GOOGLE_REVIEWS}\g<2>"),
+    (r'(<div class="ap-num">)[\d.]+( ★</div>\s*<div class="ap-desc">)\d+( Google reviews)',
+     rf"\g<1>{GOOGLE_RATING}\g<2>{GOOGLE_REVIEWS}\g<3>"),
 ]
 
 
