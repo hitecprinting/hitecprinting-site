@@ -447,7 +447,7 @@ justify-content:center;padding:4rem;gap:1rem;">
     var portOwl = $(".portfolio-carousel").owlCarousel({
       loop: true, margin: 16, nav: false, dots: true,
       autoplay: true, autoplayTimeout: 3500, autoplayHoverPause: true,
-      responsive: { 0: { items: 1 }, 600: { items: 2 }, 960: { items: 3 } }
+      responsive: { 0: { items: 1 }, 600: { items: 2 }, 960: { items: 3 }, 1200: { items: 4 } }
     });
 
     $("#portPrev").on('click', function () {
@@ -458,17 +458,6 @@ justify-content:center;padding:4rem;gap:1rem;">
     $("#portNext").on('click', function () {
       if (portOwl && typeof portOwl.trigger === 'function') {
         portOwl.trigger('next.owl.carousel');
-      }
-    });
-
-    $(".portfolio-card").on("click", function () {
-      $(".portfolio-card").not(this).removeClass("tapped");
-      $(this).toggleClass("tapped");
-    });
-
-    $(document).on("click", function (e) {
-      if (!$(e.target).closest(".portfolio-card").length) {
-        $(".portfolio-card").removeClass("tapped");
       }
     });
 

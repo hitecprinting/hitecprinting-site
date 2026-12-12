@@ -24,6 +24,10 @@ What it does
      photo popup shows an "Options & how to order" button to that page.
   9. Makes a 1200x630 link preview picture for each page in images/share/ (what WhatsApp
      and Facebook show when someone shares the link) and points the page's og:image at it.
+ 10. Fills the homepage "Our Work" slider (PORTFOLIO_MAX below) with one photo each from
+     services the card stack doesn't show (PORTFOLIO_PICKS below), between the
+     PORTFOLIO:START and PORTFOLIO:END markers,
+     with small 4:5 copies in images/portfolio/. Needs Pillow.
 
 Nothing outside the markers is changed.
 """
@@ -55,6 +59,17 @@ HERO_CARDS = [
 # Photos to keep off the homepage stack, e.g. "visiting-cards/5". Square or landscape
 # photos are left out automatically, because they crop badly in a tall card.
 HERO_SKIP = set()
+
+# Homepage "Our Work" slider: one photo each from these services, in this order (photo
+# folder names). Services the card stack above already uses are never shown. If some of
+# these have no photos, the slider is filled up to PORTFOLIO_MAX with other services,
+# taking turns between the categories. PORTFOLIO_SKIP keeps services out of that fill.
+PORTFOLIO_PICKS = [
+    "books", "calendars", "cartons", "display-boards", "invitation-cards", "letterheads",
+    "photo-frames", "brochures", "tambola-tickets", "diaries", "packaging-pouches", "posters",
+]
+PORTFOLIO_MAX = 12
+PORTFOLIO_SKIP = set()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://hitecprinting.in"
@@ -250,6 +265,8 @@ def update_google_rating():
 HERO_DIR = "images/hero"
 HERO_WIDTH, HERO_MAX_HEIGHT = 600, 800
 SHARE_DIR = "images/share"
+PORTFOLIO_DIR = "images/portfolio"
+PORTFOLIO_SIZE = (600, 750)
 
 
 def update_hero_stack():
@@ -299,6 +316,69 @@ def update_hero_stack():
             os.remove(file)
             removed += 1
     return counts, made, removed
+
+
+def update_portfolio(services, page_for, total):
+    """Fill the homepage "Our Work" slider with one photo each from PORTFOLIO_PICKS (topped
+    up to PORTFOLIO_MAX from other services), never a service the card stack shows.
+
+    Small 4:5 copies go in images/portfolio/. Returns (services shown, copies made).
+    """
+    if Image is None:
+        print("Homepage slider not updated: install Pillow first (pip install pillow).")
+        return None
+    in_stack = {folder for _, folders in HERO_CARDS for folder in folders}
+    usable = {slug: (name, slug, cat) for cat, _, name, slug in services
+              if slug not in in_stack and find_photos(slug)}
+    picked = [usable[slug] for slug in PORTFOLIO_PICKS if slug in usable][:PORTFOLIO_MAX]
+    queues = []
+    for cat_id, _ in CATEGORIES:
+        queue = [usable[slug] for cat, _, _, slug in services
+                 if cat == cat_id and slug in usable and slug not in PORTFOLIO_SKIP and usable[slug] not in picked]
+        queues.append(queue)
+    while len(picked) < PORTFOLIO_MAX and any(queues):
+        for queue in queues:
+            if queue and len(picked) < PORTFOLIO_MAX:
+                picked.append(queue.pop(0))
+
+    os.makedirs(path(PORTFOLIO_DIR), exist_ok=True)
+    wanted, made, items = set(), 0, []
+    for name, slug, cat_id in picked:
+        src = find_photos(slug)[0]
+        file = f"{slug}.webp"
+        out = path(PORTFOLIO_DIR, file)
+        if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path(src)):
+            with Image.open(path(src)) as im:
+                cover(im.convert("RGB"), PORTFOLIO_SIZE[0], PORTFOLIO_SIZE[1]).save(out, quality=78, method=6)
+            made += 1
+        wanted.add(file)
+        page = page_for.get(slug)
+        href, more = (page, "Options &amp; how to order") if page else (f"gallery.html#{slug}", "More in our gallery")
+        label = html.escape(name)
+        items.append(
+            f'          <div class="item">\n'
+            f'            <a class="portfolio-card" href="{href}"><img src="{PORTFOLIO_DIR}/{file}"\n'
+            f'                alt="{label} printed by HI-TEC Printing Solutions, Vijayawada" width="{PORTFOLIO_SIZE[0]}"'
+            f' height="{PORTFOLIO_SIZE[1]}" loading="lazy" decoding="async">\n'
+            f'              <span class="port-overlay">\n'
+            f'                <span class="port-title">{label}</span>\n'
+            f'                <span class="port-desc">{more} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>\n'
+            f'              </span>\n'
+            f'            </a>\n'
+            f'          </div>')
+
+    page = read("index.html")
+    marker = re.compile(r"(<!-- PORTFOLIO:START -->).*?(\s*<!-- PORTFOLIO:END -->)", re.S)
+    if not marker.search(page):
+        print("Homepage slider: PORTFOLIO:START / PORTFOLIO:END markers missing, skipped.")
+        return None
+    page = marker.sub(lambda m: m.group(1) + "\n" + "\n".join(items) + m.group(2), page)
+    page = re.sub(r'<span id="portTotal">\d*</span>', f'<span id="portTotal">{total}</span>', page)
+    write("index.html", page)
+    for file in glob.glob(path(PORTFOLIO_DIR, "*.webp")):
+        if os.path.basename(file) not in wanted:
+            os.remove(file)
+    return [name for name, _, _ in picked], made
 
 
 def cover(im, w, h):
@@ -471,9 +551,10 @@ def main():
 
     service_pages = fill_service_pages(names_by_slug)
     tiles_linked = link_service_tiles(find_service_pages())
+    portfolio = update_portfolio(services, find_service_pages(), total)
 
-    # Homepage images: the portfolio carousel photos written directly in index.html
-    home_images = re.findall(r'<div class="portfolio-card"><img src="([^"]+)"', read("index.html"))
+    # Homepage images: the "Our Work" slider photos
+    home_images = re.findall(r'class="portfolio-card"[^>]*><img src="([^"]+)"', read("index.html"))
     entries = [(f"{SITE}/", home_images), (f"{SITE}/gallery.html", gallery_images)]
     entries += [(loc, images) for _, loc, images in service_pages]
     write("sitemap.xml", build_sitemap(entries))
@@ -485,6 +566,9 @@ def main():
     if skipped:
         print("No photos yet (not shown in gallery): " + ", ".join(skipped))
     print(f"Homepage service tiles linked to their page: {tiles_linked}.")
+    if portfolio:
+        shown, made = portfolio
+        print(f"Homepage slider: {len(shown)} services ({made} new pictures): " + ", ".join(shown) + ".")
     hero = update_hero_stack()
     if hero:
         counts, made, removed = hero

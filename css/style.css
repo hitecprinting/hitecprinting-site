@@ -1176,11 +1176,11 @@ h2.display-gold em {
 }
 
 .portfolio-card {
+  display: block;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--card);
-  height: 272px;
   position: relative;
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
 }
@@ -1191,8 +1191,10 @@ h2.display-gold em {
 }
 
 .portfolio-card img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   transition: transform 0.5s var(--ease-out);
 }
@@ -1201,34 +1203,46 @@ h2.display-gold em {
   transform: scale(1.05);
 }
 
+/* Label strip under the photo (many photos carry their own text at the bottom) */
 .port-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(15, 14, 13, 0.88) 30%, transparent 80%);
-  opacity: 0;
-  transition: opacity 0.35s;
+  position: relative;
+  z-index: 1;
+  background: var(--card);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem;
-}
-
-.portfolio-card:hover .port-overlay,
-.portfolio-card.tapped .port-overlay {
-  opacity: 1;
+  padding: 0.9rem 1.1rem 1rem;
 }
 
 .port-title {
   font-family: var(--ff-serif);
   font-size: 1.1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
 }
 
 .port-desc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  color: var(--accent);
   margin-top: 3px;
+  transition: color 0.2s;
+}
+
+.port-desc i {
+  font-size: 0.68rem;
+}
+
+.portfolio-card:hover .port-desc {
+  color: var(--accent2);
+}
+
+.port-more {
+  text-align: center;
+  margin-top: 2rem;
 }
 
 .port-nav {

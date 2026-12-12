@@ -18,6 +18,7 @@ Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Pushing to `main` pu
 - `images/services/<service-name>/1.webp, 2.webp, ...`: photos for each service
 - `images/share/`: link preview pictures shown when a page is shared on WhatsApp or Facebook (generated)
 - `images/hero/`: small copies of service photos for the homepage card stack (generated, see below)
+- `images/portfolio/`: small copies for the homepage "Our Work" slider (generated, see below)
 - `sitemap.xml`: generated, see below
 - `_notes/`: guides and notes about the site and Google Business Profile. Folders starting
   with `_` are not published on the website.
@@ -43,6 +44,11 @@ a small copy of each photo in `images/hero/`. Which folders each card uses is se
 at the top of `tools/build-gallery.py`; to keep a photo off the homepage, add it to `HERO_SKIP`
 (e.g. `"visiting-cards/5"`). Square and landscape photos are left out automatically.
 The script needs Pillow: `pip install pillow`.
+
+The homepage "Our Work" slider shows one photo each from 12 other services (never ones the
+card stack uses), with a link to that service's page or its gallery section. Which services,
+in which order, is set in `PORTFOLIO_PICKS` at the top of `tools/build-gallery.py`; the script
+uses the first photo of each and makes a small copy in `images/portfolio/`.
 
 ## Updating the Google rating
 
