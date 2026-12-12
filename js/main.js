@@ -64,7 +64,6 @@ justify-content:center;padding:4rem;gap:1rem;">
   </div>`;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
-      $(".portfolio-card").removeClass("tapped");
 
       // Move focus into modal for screen readers
       if (!skipFocus) setTimeout(() => modalClose.focus(), 100);
@@ -356,7 +355,6 @@ justify-content:center;padding:4rem;gap:1rem;">
     ham.classList.toggle('open', open);
     ham.setAttribute('aria-expanded', open);
     drawer.setAttribute('aria-hidden', !open);
-    if (!open) $(".portfolio-card").removeClass("tapped");
   });
   drawer.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', function () {
@@ -436,41 +434,156 @@ justify-content:center;padding:4rem;gap:1rem;">
     });
   });
 
-  function initCarousels() {
-    if (typeof $.fn.owlCarousel === 'undefined') {
-      // Owl Carousel not loaded yet, retry after a short delay
-      setTimeout(initCarousels, 100);
-      return;
+  /* ── SLIDERS ("Our Work" and reviews) ──
+     Endless loop, auto-slide (paused on hover), dots, arrows, and swipe or mouse drag.
+     Uses the same class names as before (owl-stage, owl-item, owl-dots), so the styles still apply. */
+  function makeSlider(root, o) {
+    const n = root.children.length;
+    const outer = document.createElement('div');
+    const stage = document.createElement('div');
+    const dots = document.createElement('div');
+    outer.className = 'owl-stage-outer';
+    stage.className = 'owl-stage';
+    dots.className = 'owl-dots';
+    const real = Array.from(root.children).map(function (el) {
+      const item = document.createElement('div');
+      item.className = 'owl-item';
+      item.appendChild(el);
+      return item;
+    });
+    outer.appendChild(stage);
+    root.append(outer, dots);
+    root.classList.add('owl-loaded');
+
+    let per = 1, step = 0, index = 0, width = 0, timer = null, hovering = false;
+
+    function perView() {
+      let p = 1;
+      Object.keys(o.responsive).forEach(function (bp) { if (window.innerWidth >= +bp) p = o.responsive[bp]; });
+      return Math.min(p, n);
+    }
+    function copy(item) {
+      const c = item.cloneNode(true);
+      c.classList.add('cloned');
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a, button').forEach(function (a) { a.tabIndex = -1; });
+      return c;
+    }
+    function show(animate, offset) {
+      stage.style.transition = animate ? 'transform ' + o.speed + 'ms ease' : 'none';
+      stage.style.transform = 'translate3d(' + (-(index + per) * step + (offset || 0)) + 'px,0,0)';
+      const page = Math.min(Math.floor((((index % n) + n) % n) / per), dots.children.length - 1);
+      Array.from(dots.children).forEach(function (d, k) { d.classList.toggle('active', k === page); });
+      Array.from(stage.children).forEach(function (c, k) {
+        c.classList.toggle('active', k >= index + per && k < index + 2 * per);
+      });
+    }
+    // After sliding onto a copy at either end, jump to the real card it copies, unseen.
+    function settle() {
+      if (index >= n || index < 0) {
+        index = ((index % n) + n) % n;
+        show(false);
+        void stage.offsetWidth;
+      }
+    }
+    function go(to) { settle(); index = to; show(true); }
+    function next() { go(index + 1); }
+    function prev() { go(index - 1); }
+    function layout() {
+      width = outer.clientWidth;
+      per = perView();
+      index = ((index % n) + n) % n;
+      const before = real.slice(n - per).map(copy), after = real.slice(0, per).map(copy);
+      stage.replaceChildren.apply(stage, before.concat(real, after));
+      const w = (width - o.margin * (per - 1)) / per;
+      step = w + o.margin;
+      Array.from(stage.children).forEach(function (c) {
+        c.style.width = w + 'px';
+        c.style.marginRight = o.margin + 'px';
+      });
+      const pages = Math.ceil(n / per);
+      dots.replaceChildren.apply(dots, Array.from({ length: pages }, function (_, k) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'owl-dot';
+        b.setAttribute('aria-label', 'Show slide ' + (k * per + 1));
+        b.appendChild(document.createElement('span'));
+        b.addEventListener('click', function () { go(k * per); restart(); });
+        return b;
+      }));
+      dots.hidden = pages < 2;
+      show(false);
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(function () {
+        if (!hovering && !dragging && !document.hidden) next();
+      }, o.autoplay);
     }
 
-    /* Portfolio carousel */
-    var portOwl = $(".portfolio-carousel").owlCarousel({
-      loop: true, margin: 16, nav: false, dots: true,
-      autoplay: true, autoplayTimeout: 3500, autoplayHoverPause: true,
-      responsive: { 0: { items: 1 }, 600: { items: 2 }, 960: { items: 3 }, 1200: { items: 4 } }
+    stage.addEventListener('transitionend', function (e) { if (e.target === stage) settle(); });
+    root.addEventListener('mouseenter', function () { hovering = true; });
+    root.addEventListener('mouseleave', function () { hovering = false; });
+
+    // Swipe (touch) and drag (mouse)
+    let startX = null, startY = 0, dx = 0, dragging = false, swallowClick = false;
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      settle();
+      startX = e.clientX; startY = e.clientY; dx = 0; dragging = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (startX === null) return;
+      dx = e.clientX - startX;
+      if (!dragging && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+        dragging = true;
+        stage.classList.add('dragging');
+      }
+      if (dragging) show(false, dx);
+    });
+    function release() {
+      if (startX === null) return;
+      startX = null;
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('dragging');
+      swallowClick = true;
+      setTimeout(function () { swallowClick = false; }, 0);
+      if (Math.abs(dx) > Math.min(60, step / 4)) {
+        index += dx < 0 ? 1 : -1;
+      }
+      show(true);
+      restart();
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    stage.addEventListener('click', function (e) {
+      if (swallowClick) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    let resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (outer.clientWidth !== width) layout(); }, 150);
     });
 
-    $("#portPrev").on('click', function () {
-      if (portOwl && typeof portOwl.trigger === 'function') {
-        portOwl.trigger('prev.owl.carousel');
-      }
-    });
-    $("#portNext").on('click', function () {
-      if (portOwl && typeof portOwl.trigger === 'function') {
-        portOwl.trigger('next.owl.carousel');
-      }
-    });
-
-    /* Testimonials auto-scroll carousel */
-    $(".testimonials-carousel").owlCarousel({
-      loop: true, margin: 20, nav: false, dots: true,
-      autoplay: true, autoplayTimeout: 4000, autoplayHoverPause: true,
-      smartSpeed: 700,
-      responsive: { 0: { items: 1 }, 640: { items: 2 }, 1024: { items: 3 } }
-    });
+    layout();
+    restart();
+    return { next: function () { next(); restart(); }, prev: function () { prev(); restart(); } };
   }
 
-  initCarousels();
+  const portSlider = makeSlider(document.querySelector('.portfolio-carousel'), {
+    margin: 16, speed: 250, autoplay: 3500,
+    responsive: { 0: 1, 600: 2, 960: 3, 1200: 4 }
+  });
+  document.getElementById('portPrev').addEventListener('click', portSlider.prev);
+  document.getElementById('portNext').addEventListener('click', portSlider.next);
+
+  makeSlider(document.querySelector('.testimonials-carousel'), {
+    margin: 20, speed: 700, autoplay: 4000,
+    responsive: { 0: 1, 640: 2, 1024: 3 }
+  });
 
   function showPopup(msg) {
     document.getElementById('popup-message').innerHTML = msg;

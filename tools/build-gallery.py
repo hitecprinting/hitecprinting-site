@@ -322,7 +322,8 @@ def update_portfolio(services, page_for, total):
     """Fill the homepage "Our Work" slider with one photo each from PORTFOLIO_PICKS (topped
     up to PORTFOLIO_MAX from other services), never a service the card stack shows.
 
-    Small 4:5 copies go in images/portfolio/. Returns (services shown, copies made).
+    Small 4:5 copies go in images/portfolio/, showing the whole photo (see fit_whole).
+    Returns (services shown, copies made).
     """
     if Image is None:
         print("Homepage slider not updated: install Pillow first (pip install pillow).")
@@ -349,7 +350,7 @@ def update_portfolio(services, page_for, total):
         out = path(PORTFOLIO_DIR, file)
         if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path(src)):
             with Image.open(path(src)) as im:
-                cover(im.convert("RGB"), PORTFOLIO_SIZE[0], PORTFOLIO_SIZE[1]).save(out, quality=78, method=6)
+                fit_whole(im, *PORTFOLIO_SIZE).save(out, quality=78, method=6)
             made += 1
         wanted.add(file)
         page = page_for.get(slug)
@@ -388,6 +389,21 @@ def cover(im, w, h):
     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
     left, top = (im.width - w) // 2, (im.height - h) // 2
     return im.crop((left, top, left + w, top + h))
+
+
+def fit_whole(im, w, h):
+    """Show the whole image in w x h: photos of the same shape just fill it; taller or
+    wider photos are fitted inside, on a blurred, darker copy of themselves."""
+    from PIL import ImageEnhance, ImageFilter
+    im = im.convert("RGB")
+    if abs(im.width / im.height - w / h) < 0.02:
+        return cover(im, w, h)
+    back = cover(im, w, h).filter(ImageFilter.GaussianBlur(18))
+    back = ImageEnhance.Brightness(back).enhance(0.7)
+    scale = min(w / im.width, h / im.height)
+    front = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    back.paste(front, ((w - front.width) // 2, (h - front.height) // 2))
+    return back
 
 
 def font(name, size):

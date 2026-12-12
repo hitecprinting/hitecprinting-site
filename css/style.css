@@ -1289,6 +1289,47 @@ h2.display-gold em {
   }
 }
 
+/* ── SLIDERS (built by makeSlider in js/main.js) ── */
+.owl-carousel {
+  position: relative;
+}
+
+.owl-carousel:not(.owl-loaded) {
+  display: flex;
+  overflow: hidden;
+}
+
+.owl-carousel:not(.owl-loaded) > .item {
+  flex: 0 0 100%;
+}
+
+.owl-stage-outer {
+  position: relative;
+  overflow: hidden;
+}
+
+.owl-stage {
+  display: flex;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.owl-stage.dragging {
+  cursor: grabbing;
+}
+
+.owl-item {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.owl-dot {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
 .portfolio-carousel .owl-dots {
   text-align: center;
   margin-top: 24px;
